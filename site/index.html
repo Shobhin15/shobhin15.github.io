@@ -254,8 +254,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:var(--s4);flex-wrap:
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
 /* reveal */
-.rv{opacity:0;transform:translateY(28px) scale(.985);transition:opacity .7s ease,transform .8s cubic-bezier(.16,1,.3,1)}
-.rv.in{opacity:1;transform:none}
+.js .rv{opacity:0;transform:translateY(28px) scale(.985);transition:opacity .7s ease,transform .8s cubic-bezier(.16,1,.3,1)}
+.js .rv.in{opacity:1;transform:none}
 
 /* name reveal */
 h1 .mask{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.1em;margin-bottom:-.1em}
@@ -282,7 +282,13 @@ h1 .w{display:inline-block;animation:rise 1s var(--d,0s) cubic-bezier(.16,1,.3,1
   .spot::after{display:none}
   *{transition-duration:.01ms!important}
 }
+@media print{
+  .js .rv,.rv{opacity:1!important;transform:none!important}
+  .job-card li.more{display:list-item!important}
+  .toggle,.progress,.toast,.spot::after{display:none!important}
+}
 </style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 
@@ -386,6 +392,7 @@ h1 .w{display:inline-block;animation:rise 1s var(--d,0s) cubic-bezier(.16,1,.3,1
               <li class="more">Cut downtime 20% by defining SLIs and SLOs and building Datadog APM tracing, Prometheus and Grafana dashboards, and Splunk logging.</li>
               <li class="more">Raised security compliance 25% by replacing stored pipeline keys with keyless OIDC, enforcing least-privilege IAM and Okta SSO, and adding SonarQube and Trivy gates.</li>
               <li class="more">Share a 24×7 on-call rotation, lead root cause analysis and post-mortems, fix the cause (such as adding consumer autoscaling after RabbitMQ crashes), and mentored 2 engineers through on-call.</li>
+              <li class="more">Run incident, problem and change management in Jira with CAB approvals, query PostgreSQL and MySQL to troubleshoot data issues, and support HIPAA compliance with AWS Config and Security Hub checks.</li>
             </ul>
             <button class="toggle" type="button" aria-expanded="true">show less<svg><use href="#i-down"/></svg></button>
             <div class="chips"><span class="chip">AWS</span><span class="chip">GCP</span><span class="chip">GKE</span><span class="chip">EKS</span><span class="chip">Terraform</span><span class="chip">GitHub Actions</span><span class="chip">Argo CD</span><span class="chip">Helm</span><span class="chip">Jenkins</span><span class="chip">Datadog</span><span class="chip">Prometheus</span><span class="chip">Grafana</span><span class="chip">Trivy</span><span class="chip">Python</span></div>
@@ -395,15 +402,15 @@ h1 .w{display:inline-block;animation:rise 1s var(--d,0s) cubic-bezier(.16,1,.3,1
         <article class="job rv">
           <div class="when">Jul 2023 – Sep 2023<span class="hash">Houston, TX</span></div>
           <div class="job-card">
-            <header><div><h3>DevOps Engineer</h3><div class="org">Kovan Tech Solutions · Houston, Texas</div></div></header>
+            <header><div><h3>DevOps Engineer</h3><div class="org">Kovan Tech Solutions</div></div></header>
             <ul>
               <li>Managed a hybrid Azure environment: VMs, VNets, NSGs, Load Balancer, Application Gateway and Entra ID access.</li>
               <li>Monitored workloads with Azure Monitor and Log Analytics (KQL), setting alerts and fixing VM and network issues.</li>
               <li class="more">Installed, upgraded and supported Red Hat OpenShift on VMware and Hyper-V, and helped set up Veeam backup and disaster recovery.</li>
-              <li class="more">Resolved Tier-2/Tier-3 incidents through ManageEngine, documenting fixes, and patched and standardized Windows systems with PowerShell.</li>
+              <li class="more">Resolved Tier-2/Tier-3 incidents, documenting each fix, and patched and standardized Windows systems with PowerShell.</li>
             </ul>
             <button class="toggle" type="button" aria-expanded="false">show 2 more<svg><use href="#i-down"/></svg></button>
-            <div class="chips"><span class="chip">Azure</span><span class="chip">Azure Monitor</span><span class="chip">OpenShift</span><span class="chip">VMware</span><span class="chip">Veeam</span><span class="chip">Windows Server</span><span class="chip">PowerShell</span><span class="chip">ManageEngine</span></div>
+            <div class="chips"><span class="chip">Azure</span><span class="chip">Azure Monitor</span><span class="chip">OpenShift</span><span class="chip">VMware</span><span class="chip">Veeam</span><span class="chip">Windows Server</span><span class="chip">PowerShell</span></div>
           </div>
         </article>
 
@@ -488,11 +495,11 @@ h1 .w{display:inline-block;animation:rise 1s var(--d,0s) cubic-bezier(.16,1,.3,1
         <button type="button" role="tab" aria-selected="false" data-f="obs">reliability</button>
       </div>
       <div class="toolgrid">
-        <div class="tg spot rv" data-g="ci"><div class="h"><h3>Plan</h3><span>agile</span></div><div class="chips"><span class="chip">Jira</span><span class="chip">ServiceNow</span><span class="chip">Confluence</span><span class="chip">Scrum</span><span class="chip">Trello</span></div></div>
-        <div class="tg spot rv" data-g="ci"><div class="h"><h3>Code</h3><span>scm</span></div><div class="chips"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">Bash</span><span class="chip">Python</span><span class="chip">PowerShell</span><span class="chip">Groovy</span><span class="chip">Claude Code</span><span class="chip">GitHub Copilot</span></div></div>
+        <div class="tg spot rv" data-g="ci"><div class="h"><h3>Plan</h3><span>agile</span></div><div class="chips"><span class="chip">Jira</span><span class="chip">Confluence</span><span class="chip">Scrum</span></div></div>
+        <div class="tg spot rv" data-g="ci"><div class="h"><h3>Code</h3><span>scm</span></div><div class="chips"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">Bash</span><span class="chip">Python</span><span class="chip">PowerShell</span><span class="chip">SQL</span><span class="chip">Claude Code</span><span class="chip">GitHub Copilot</span></div></div>
         <div class="tg spot rv" data-g="ci"><div class="h"><h3>Build</h3><span>ci</span></div><div class="chips"><span class="chip">GitHub Actions</span><span class="chip">Jenkins</span><span class="chip">GitLab CI/CD</span><span class="chip">Azure DevOps</span></div></div>
-        <div class="tg spot rv" data-g="ci obs"><div class="h"><h3>Test &amp; Scan</h3><span>quality</span></div><div class="chips"><span class="chip">SonarQube</span><span class="chip">Trivy</span><span class="chip">JMeter</span><span class="chip">Locust</span></div></div>
-        <div class="tg spot rv" data-g="cloud"><div class="h"><h3>Provision</h3><span>iac</span></div><div class="chips"><span class="chip">Terraform</span><span class="chip">CloudFormation</span><span class="chip">Ansible</span><span class="chip">Chef</span></div></div>
+        <div class="tg spot rv" data-g="ci obs"><div class="h"><h3>Test &amp; Scan</h3><span>quality</span></div><div class="chips"><span class="chip">SonarQube</span><span class="chip">Trivy</span><span class="chip">PyTest</span></div></div>
+        <div class="tg spot rv" data-g="cloud"><div class="h"><h3>Provision</h3><span>iac</span></div><div class="chips"><span class="chip">Terraform</span><span class="chip">CloudFormation</span><span class="chip">Ansible</span></div></div>
         <div class="tg spot rv" data-g="ci cloud"><div class="h"><h3>Deploy</h3><span>cd</span></div><div class="chips"><span class="chip">Kubernetes</span><span class="chip">EKS</span><span class="chip">GKE</span><span class="chip">AKS</span><span class="chip">OpenShift</span><span class="chip">Docker</span><span class="chip">Helm</span><span class="chip">Argo CD</span></div></div>
         <div class="tg spot rv" data-g="cloud obs"><div class="h"><h3>Operate</h3><span>cloud &amp; data</span></div><div class="chips"><span class="chip">AWS</span><span class="chip">GCP</span><span class="chip">Azure</span><span class="chip">PostgreSQL</span><span class="chip">MySQL</span><span class="chip">SQL Server</span><span class="chip">Oracle</span><span class="chip">RabbitMQ</span><span class="chip">Veeam</span></div></div>
         <div class="tg spot rv" data-g="obs"><div class="h"><h3>Monitor</h3><span>observability</span></div><div class="chips"><span class="chip">Datadog</span><span class="chip">Prometheus</span><span class="chip">Grafana</span><span class="chip">CloudWatch</span><span class="chip">Splunk</span><span class="chip">Azure Monitor</span><span class="chip">LogicMonitor</span></div></div>
@@ -588,7 +595,7 @@ h1 .w{display:inline-block;animation:rise 1s var(--d,0s) cubic-bezier(.16,1,.3,1
   }
 
   // pipeline
-  var stages=[['plan','Jira'],['code','Git'],['build','Jenkins'],['test','JMeter'],['scan','SonarQube'],['provision','Terraform'],['deploy','Kubernetes'],['monitor','Prometheus']];
+  var stages=[['plan','Jira'],['code','Git'],['build','Jenkins'],['test','PyTest'],['scan','SonarQube'],['provision','Terraform'],['deploy','Kubernetes'],['monitor','Prometheus']];
   var wrap=document.getElementById('stages'), status=document.getElementById('pipe-status');
   stages.forEach(function(s){
     var d=document.createElement('div'); d.className='stage';
@@ -615,6 +622,12 @@ h1 .w{display:inline-block;animation:rise 1s var(--d,0s) cubic-bezier(.16,1,.3,1
     var co=new IntersectionObserver(function(entries){ entries.forEach(function(en){ if(en.isIntersecting){ co.unobserve(en.target); countUp(en.target); } }); },{threshold:.5});
     counts.forEach(function(c){ c.textContent = c.dataset.dec>0 ? (Math.floor(c.dataset.to)-1).toFixed(c.dataset.dec) : '0'; co.observe(c); });
   }
+  // printing or saving as PDF: show final numbers and every section
+  window.addEventListener('beforeprint',function(){
+    if(typeof co!=='undefined') co.disconnect();
+    counts.forEach(function(c){ c.textContent=parseFloat(c.dataset.to).toFixed(parseInt(c.dataset.dec||'0',10)); });
+    document.querySelectorAll('.rv').forEach(function(e){ e.classList.add('in'); });
+  });
 
   // cursor spotlight
   if(!reduce){
